@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "MNM 제조공학 연속재생 도우미",
+  "version": "1.0.1",
+  "description": "제조공학 강의의 실제 영상 종료 후 다음 영상으로 이동하는 접근성 도우미.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "MNM 연속재생 도우미", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://eclass.mnm.ac.kr/course/view.php*",
+        "https://eclass.mnm.ac.kr/mod/vod/view.php*",
+        "https://eclass.mnm.ac.kr/mod/vod/viewer.php*"
+      ],
+      "js": ["core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
